@@ -1,4 +1,16 @@
 @import "tailwindcss";
+/* ---------- SearchBar skeleton (Suspense fallback) ---------- */
+.search-input-skeleton {
+  flex: 1;
+  height: 50px;
+  border-radius: 12px;
+}
+
+.search-btn-skeleton {
+  width: 100px;
+  height: 50px;
+  border-radius: 12px;
+}
 
 * {
   margin: 0;
@@ -382,7 +394,7 @@ body {
     text-align: left;
     align-items: start;
   }
-  
+
   .hero-left, .hero-right {
     display: flex;
     flex-direction: column;
@@ -464,7 +476,7 @@ body {
 
 /* ---------- Rain (rain/thunderstorm) ---------- */
 .rain {
-  background-image: 
+  background-image:
     repeating-linear-gradient(105deg, transparent 0, transparent 8px, rgba(200, 220, 255, 0.5) 9px, transparent 10px),
     repeating-linear-gradient(100deg, transparent 0, transparent 15px, rgba(200, 220, 255, 0.4) 16px, transparent 17px);
   background-size: 200px 400px;
@@ -718,19 +730,19 @@ body {
   filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.2));
   animation: floatBlob 4s ease-in-out infinite;
 }
-.status-page h1 { 
-  font-size: 2.4rem; 
-  font-weight: 800; 
+.status-page h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
   margin-bottom: 12px;
   background: linear-gradient(90deg, #ffffff, #b7c8ff);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-.status-page p { 
-  color: #9fb0d9; 
+.status-page p {
+  color: #9fb0d9;
   font-size: 1.05rem;
-  margin-bottom: 32px; 
+  margin-bottom: 32px;
   line-height: 1.5;
 }
 .status-btn {

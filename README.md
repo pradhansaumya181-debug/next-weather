@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+🌤️ Weatherly — Next.js Weather App
 
-## Getting Started
+A clean, real-time weather application built with Next.js (App Router) and vanilla JavaScript (no TypeScript). Search any city in the world and get live weather data, an hourly forecast, and a 5-day outlook — with a background that dynamically changes based on real weather conditions (sunny, rainy, thunderstorm, snow, night sky, and more).
 
-First, run the development server:
 
-```bash
+
+✨ Features
+🔍 Search any city — powered by a live geocoding API
+🌡️ Real-time weather data — always fresh, cache: 'no-store' on every fetch, no stale data
+⏱️ Hourly forecast — next 6 hours at a glance
+📅 5-day forecast — plan your week ahead
+🎨 Dynamic weather backgrounds — animated sun glow, twinkling stars at night, falling rain, flashing lightning during thunderstorms, and drifting snow — all driven by the actual weather code returned from the API
+⚡ Server Components by default — client-side JavaScript is only shipped where it's actually needed (the search bar)
+🛡️ Proper error & not-found handling — invalid cities and failed API calls are handled gracefully using Next.js's built-in error.js and not-found.js conventions
+💀 Loading skeletons — smooth loading states using Next.js's loading.js convention
+🖥️ Tech Stack
+Tech	Purpose
+Next.js (App Router)	Framework — routing, Server Components, streaming
+JavaScript (no TypeScript)	Application logic
+Open-Meteo API	Free, no API-key-required geocoding + weather data
+Plain CSS	Custom-built UI, no component libraries
+📁 Project Structure
+weather-app/
+├── app/
+│   ├── layout.js                 → Root layout + navbar
+│   ├── globals.css               → All app styling & animations
+│   ├── page.js                   → Home page — city search
+│   ├── loading.js                → Root loading skeleton
+│   ├── error.js                  → Error boundary
+│   ├── not-found.js              → 404 page
+│   └── weather/
+│       └── [city]/
+│           ├── page.js           → City weather detail (fetches live data)
+│           └── loading.js        → Weather-specific loading skeleton
+├── components/
+│   ├── SearchBar.js              → Client Component (handles input + navigation)
+│   ├── WeatherCard.js            → Server Component (stat card)
+│   └── WeatherDetail.js          → Server Component (main weather display)
+└── package.json
+🚀 Getting Started
+1. Clone the repository
+bash
+git clone https://github.com/your-username/weather-app.git
+cd weather-app
+2. Install dependencies
+bash
+npm install
+3. Run the development server
+bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+No environment variables or API keys are required — Open-Meteo is completely free to use.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+🌐 How It Works
+User searches for a city on the home page (/)
+SearchBar.js (a Client Component) navigates to /weather/[city]
+The dynamic route (app/weather/[city]/page.js) is a Server Component that:
+Fetches coordinates for the city from Open-Meteo's geocoding API
+If the city isn't found → triggers Next.js's built-in notFound()
+Fetches live weather + hourly + daily forecast for those coordinates
+If the fetch fails → throws an error, caught by error.js
+Every fetch uses cache: 'no-store' to guarantee fresh, real-time data
+The weather code returned by the API determines the theme (clear / rain / thunderstorm / cloudy / fog / snow) and whether it's day or night — this drives the animated background
+📸 Preview
 
-## Learn More
+Add your own screenshots here once deployed, e.g.:
 
-To learn more about Next.js, take a look at the following resources:
+md
+![Home Page](./screenshots/home.png)
+![Weather Detail](./screenshots/weather-detail.png)
+🛠️ Built With Care
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This project avoids caching pitfalls, handles edge cases (invalid city names, failed API calls), and keeps client-side JavaScript to a minimum by leaning on React Server Components wherever interactivity isn't required.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+📄 License
 
-## Deploy on Vercel
+This project is open source and available under the MIT License.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+🙌 Acknowledgements
+Open-Meteo — free weather & geocoding API, no key required
+Next.js — the React framework used to build this app
