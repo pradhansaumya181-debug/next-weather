@@ -1,10 +1,10 @@
 export default function Loading() {
   return (
-    <div style={{ 
-      display: 'flex', 
-      flexDirection: 'column', 
-      alignItems: 'center', 
-      justifyContent: 'center', 
+    <div style={{
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
       minHeight: '80vh',
       width: '100%',
       color: '#cdd8ff',
@@ -13,12 +13,12 @@ export default function Loading() {
       <div style={{ fontSize: '4rem', marginBottom: '20px', animation: 'pulseIcon 1.5s ease-in-out infinite alternate' }}>🌤️</div>
       <h2 style={{ fontSize: '1.5rem', fontWeight: 600, marginBottom: '30px', letterSpacing: '1px' }}>Fetching Weather...</h2>
       <div style={{ width: '200px', height: '6px', background: 'rgba(255, 255, 255, 0.1)', borderRadius: '6px', overflow: 'hidden' }}>
-        <div style={{ 
-          width: '50%', 
-          height: '100%', 
-          background: 'linear-gradient(90deg, #5b8def, #ffb454)', 
+        <div style={{
+          width: '50%',
+          height: '100%',
+          background: 'linear-gradient(90deg, #5b8def, #ffb454)',
           borderRadius: '6px',
-          animation: 'slideProgress 1.2s ease-in-out infinite' 
+          animation: 'slideProgress 1.2s ease-in-out infinite'
         }}></div>
       </div>
       <style>{`

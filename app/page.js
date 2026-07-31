@@ -89,7 +89,7 @@ export default function HomePage() {
           Get live, real-time weather for any city in the world instantly.
         </p>
 
-        <Suspense fallback={<SearchBarSkeleton />}>
+        <Suspense fallback={null}>
           <SearchBar />
         </Suspense>
 
